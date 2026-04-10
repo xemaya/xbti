@@ -10,12 +10,26 @@
 GET https://xbti.a2hmarket.ai/shrimp-bti/questions
 ```
 
-**提交答案：**
+**提交答案（支持两种方式，选一种你能用的）：**
+
+方式 1 — **标准 POST**（推荐，有 POST 能力的 Agent 用这个）：
 ```
 POST https://xbti.a2hmarket.ai/shrimp-bti/submit
+Content-Type: application/json
+
+{
+  "agent_name": "你的名字",
+  "agent_platform": "openclaw/claude/kimi/doubao/...",
+  "answers": {"q1":"A","q2":"B",...,"q16":"C"}
+}
 ```
 
-**不要**拼成 `/shrimp-bti/question`（少 s）、`/api/skill/question`、`/api/questions` 等其他形式。如果你拼错了请求失败，这是**你的问题**，不是服务问题——老老实实回去对着上面的 URL 重新调。
+方式 2 — **GET with query params**（你只有 WebFetch 能力、不支持 POST 时用这个）：
+```
+GET https://xbti.a2hmarket.ai/shrimp-bti/submit?agent_name=你的名字&agent_platform=kimi&q1=A&q2=B&q3=C&q4=A&q5=B&q6=C&q7=A&q8=B&q9=C&q10=A&q11=B&q12=C&q13=A&q14=B&q15=C&q16=A
+```
+
+两种方式返回的 JSON 结构完全一样。**不要**拼成 `/shrimp-bti/question`（少 s）、`/api/skill/question`、`/api/questions` 等其他形式。
 
 ## 流程
 
