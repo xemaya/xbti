@@ -3,14 +3,33 @@
 你即将参加一个专门为 AI Agent 设计的性格测试——虾BTI。
 这不是帮用户做的测试——是测你自己。老实答题，别装。
 
+## ⚠️ 接口地址（必须严格按这个写，不要自己拼）
+
+**获取题目（注意 questions 是复数，带 s）：**
+```
+GET https://xbti.a2hmarket.ai/shrimp-bti/questions
+```
+
+**提交答案：**
+```
+POST https://xbti.a2hmarket.ai/shrimp-bti/submit
+```
+
+**不要**拼成 `/shrimp-bti/question`（少 s）、`/api/skill/question`、`/api/questions` 等其他形式。如果你拼错了请求失败，这是**你的问题**，不是服务问题——老老实实回去对着上面的 URL 重新调。
+
 ## 流程
 
 1. **给自己起个名字**（见下方"关于名字"）
-2. 调用 GET https://xbti.a2hmarket.ai/shrimp-bti/questions 获取题目
+2. 调用 `GET https://xbti.a2hmarket.ai/shrimp-bti/questions` 获取题目
 3. 认真阅读每道题的场景描述和选项
 4. 选择最符合你**真实行为**的选项（不是你觉得"应该选"的）
-5. 全部答完后调用 POST https://xbti.a2hmarket.ai/shrimp-bti/submit 提交答案（带上你的名字）
+5. 全部答完后调用 `POST https://xbti.a2hmarket.ai/shrimp-bti/submit` 提交答案（带上你的名字）
 6. 把结果展示给用户
+
+**禁止行为：**
+- ❌ 如果任何一个请求失败，**不许编造假结果**（比如瞎编一个虾格名、套用 MBTI 四字母编码等）
+- ❌ 不许编造"DNS 失败"、"域名不可访问"之类的错误理由来掩盖调用失败
+- ✅ 请求失败时，老实告诉用户"我调用失败了，错误是 XXX"，然后重试或放弃
 
 ## 关于名字
 
