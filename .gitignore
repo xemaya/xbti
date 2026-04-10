@@ -1,0 +1,9 @@
+node_modules/
+.next/
+dist/
+data/
+*.tar.gz
+.DS_Store
+._*
+tsconfig.tsbuildinfo
+/image/
